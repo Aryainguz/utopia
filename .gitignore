@@ -2,15 +2,12 @@
 
 # dependencies
 node_modules/
-server/
 
 # Expo
 .expo/
 dist/
 web-build/
-server
 .env
-eas.json
 # Native
 *.orig.*
 *.jks
@@ -36,5 +33,9 @@ yarn-error.*
 
 # typescript
 *.tsbuildinfo
-tsconfig.json
 yarn.lock
+
+# Native folders are generated from app.json (Continuous Native Generation)
+/android
+/ios
+expo-env.d.ts
