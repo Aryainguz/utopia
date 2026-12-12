@@ -17,7 +17,7 @@
     },
     "android": {
       "package": "com.aryainguz369.utopiabeta",
-      "versionCode": 4,
+      "versionCode": 5,
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#161622"
@@ -54,7 +54,15 @@
           "defaultChannel": "replies"
         }
       ],
-      "expo-background-task"
+      "expo-background-task",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "# WorkManager (expo-background-task): R8 strips Room's generated database constructor, which crashes the app at launch.\n-keep class * extends androidx.room.RoomDatabase { <init>(); }\n-keep class androidx.work.impl.WorkDatabase_Impl { *; }\n"
+          }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
